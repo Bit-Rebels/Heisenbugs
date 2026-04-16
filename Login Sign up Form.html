@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function showbox1(){
+            var box1 = document.getElementById("box1");
+            var box2 = document.getElementById("box2");
+            var box3 = document.getElementById("box3");
+            var box4 = document.getElementById("box4");
+            box1.style.opacity = "1";
+            box1.style.pointerEvents = "auto";
+            box2.style.opacity = "0";
+            box2.style.pointerEvents = "none";
+            box3.style.opacity = "1";
+            box3.style.pointerEvents = "auto";
+            box4.style.opacity = "0";
+            box4.style.pointerEvents = "none";
+        }
+        function showbox2(){
+            var box1 = document.getElementById("box1");
+            var box2 = document.getElementById("box2");
+            var box3 = document.getElementById("box3");
+            var box4 = document.getElementById("box4");
+            box1.style.opacity = "0";
+            box1.style.pointerEvents = "none";
+            box2.style.opacity = "1";
+            box2.style.pointerEvents = "auto";
+            box3.style.opacity = "0";
+            box3.style.pointerEvents = "none";
+            box4.style.opacity = "1";
+            box4.style.pointerEvents = "auto";
+        }
+    </script>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+        }
+    .box1, .box4{
+        border-radius: 10px 0px 0px 10px;
+    }
+    .box2, .box3{
+        border-radius: 0px 10px 10px 0px;
+    }
+    .box1, .box2 {
+    height: 450px;
+    width: 350px;
+    position: relative;
+    z-index: 1;
+}
+
+.box2 {
+    opacity: 0;
+    transition: 0.8s;
+}
+
+.box3, .box4 {
+    height: 450px;
+    width: 350px;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+    transition: 0.8s;
+}
+
+.box3 {
+    background-image: linear-gradient(to right, #FF416C,#FF4B2B);
+    right: 0;
+}
+
+.box4 {
+    background-image: linear-gradient(to left, #FF416C,#FF4B2B);
+    left: 0;
+    opacity: 0;
+}
+    .container {
+        position: relative;
+        height: fit-content;
+        width: fit-content;
+        box-shadow: 1px 10px 20px 6px lightgray;
+        border-radius: 10px;
+     }
+    .box1 {
+        float: left;
+        transition: 0.8s;
+    }
+    .box2 {
+        float: right;
+        opacity: 0;
+        transition: 0.8s;
+        pointer-events: none;
+    }
+    .box3 {
+        transition: 0.8s;
+    }
+    .box4 {
+        opacity:0;
+        transition: 0.8s;
+        pointer-events: none;
+    }
+    h1{
+        height: 2px;
+        font-family:Arial, Helvetica, sans-serif;
+        font-weight: 700;
+    }
+    a{
+        text-decoration: none;
+        color:lightslategray;
+    }
+    #button{
+        border-radius: 60px;
+        height: 10%;
+        width: 50%;
+        color:white;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        text-transform:uppercase;
+        border:0px solid;
+        background-color: #FF4B2B;
+        font-weight: 700;
+    }
+    .btn{
+        cursor:pointer;
+        transition: transfrom 0.8s ease-in;
+    }
+    .btn:active{
+        transform: scale(0.95);
+    }
+    #button1, #button2{
+        border-radius: 60px;
+        height: 10%;
+        width: 50%;
+        color:white;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        text-transform:uppercase;
+        border:2px solid white;
+        font-weight: 700;
+    }
+    #button1{
+    background-image: linear-gradient(to right, #FF416C,#FF4B2B);
+    }
+    #button2{
+    background-image: linear-gradient(to left, #FF416C,#FF4B2B);
+    }
+    input{
+        border-radius: 10px;
+        border: 0px solid white;
+        background: lightgray;
+        height: 40px;
+        width: 250px;
+    }
+    text{
+        font-size:35px;
+        font-weight: 600;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+    #hello{
+        font-size: 30px;
+        font-weight: 600;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+    p{
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: medium;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form">
+        <form>
+            <div class="box1" id="box1"><br><br><br>
+            <h1>Sign in</h1><br>
+            <p>Enter your credentials</p><br>
+            <input type="email" placeholder="   Email" required><br><br>
+            <input type="password" placeholder="   Password" required><br><br>
+            <a href="images/bullet1.jpg" target="_blank">Forgot your Password?</a><br><br>
+            <input type="button" class="btn" id="button" name="Signin" value="Sign in">
+            </div>
+            <div class="box2" id="box2"><br><br><br>
+            <text>Create <br> Account!</text><br>
+            <p>Use your email for registeration</p>
+            <input type="text" placeholder="   Name" required><br><br>
+            <input type="email" placeholder="   Email" required><br><br>
+            <input type="password" placeholder="   Password" required><br><br>
+            <input type="button" class="btn" id="button" name="Signin" value="Sign up">
+            </div>
+            <div class="box3" id="box3"><br><br><br><br><br><br><br>
+            <label id="hello">Hello, Friend!</label><br>
+            <p>Coming here first time :)</p><br>
+            <input type="button" class="btn" id="button1" value="Sign up" onclick="showbox2()">
+            </div>
+            <div class="box4" id="box4"><br><br><br><br><br><br><br><br>
+            <label id="hello">Welcome Back!</label><br>
+            <p>To keep connected please login</p><br>
+            <input type="button" class="btn" id="button2" value="Sign in" onclick="showbox1()">
+            </div>
+        </form>
+        </div>
+    </div>
+</body>
+</html>
